@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aapi Kheer’s Trophy Shelf</title>
+<meta name="claude:search" content="A celebration page with five trophies to spin and tap, then a birthday-style cake with candles to blow out. Purple and gold, made for phones.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#2b1350;--gold:#ffc93c;--cream:#fff3d6;--pink:#ff6f9c;--ink:#2b1350}
+*{box-sizing:inherit;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--cream);font:500 17px/1.4 "Baloo 2",system-ui,sans-serif;text-align:center;overflow-x:hidden;user-select:none;-webkit-user-select:none}
+section{display:none;max-width:420px;margin:auto;padding:52px 16px 28px}
+#moon{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;background:none;box-shadow:inset -12px 6px 0 var(--gold);z-index:2}
+#secret{color:var(--gold);min-height:1.4em;margin-top:8px}
+.t small{display:block;opacity:.75;font-size:.75rem}
+#plat{background:none;color:var(--cream);margin-top:14px;font-size:1.1rem}
+#plat svg,#big.p svg{filter:grayscale(1) brightness(1.35) drop-shadow(0 0 14px #cfe8ff)}
+#plat svg{width:110px;height:130px;display:block;margin:auto}
+#balloons button:not(:disabled){animation:fl 2s ease-in-out infinite alternate}
+#balloons button:nth-child(even){animation-delay:-1s}
+@keyframes fl{to{translate:0 -12px}}
+section.on{display:block}
+h1{font-weight:800;font-size:2.2rem;line-height:1.1;margin:10px 0}
+button{font:800 1.05rem "Baloo 2",system-ui,sans-serif;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.go{background:var(--gold);color:var(--ink);border-radius:40px;padding:14px 30px;margin-top:22px;box-shadow:0 5px 0 #b9821a;touch-action:manipulation}
+.cat{font-size:6rem;background:none;color:inherit}
+.shelf{display:flex;justify-content:center;gap:14px;border-bottom:10px solid #a5673f;border-radius:4px;margin-top:14px;min-height:150px;align-items:flex-end}
+.t{background:none;color:var(--cream);width:112px;touch-action:pan-y;perspective:400px;font-size:.95rem}
+.t svg{width:84px;height:100px;display:block;margin:auto;will-change:transform}
+.t.seen span::after{content:" ✓";color:var(--gold)}
+.empty{width:84px;height:100px;border:3px dashed var(--gold);border-radius:14px;margin:0 auto 4px;font-size:2rem;line-height:94px}
+#pop{position:fixed;inset:0;background:#10042ab0;display:none;place-items:center;padding:24px;z-index:3}
+#pop.on{display:grid}
+#card{border:5px double #c8901c;background:var(--cream);color:var(--ink);border-radius:22px;padding:26px 20px;max-width:340px;font-size:1.3rem}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.cake{position:relative;width:250px;margin:70px auto 0}
+.candles{display:flex;justify-content:space-around;padding:0 20px}
+.c{background:repeating-linear-gradient(45deg,#fff 0 5px,var(--pink) 5px 10px);width:12px;height:52px;position:relative;border-radius:3px}
+.c button{position:absolute;bottom:100%;left:-16px;width:44px;height:52px;background:none}
+.c button::after{content:"";position:absolute;bottom:4px;left:13px;width:18px;height:28px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff 15%,var(--gold) 50%,#ff7b00);box-shadow:0 0 20px var(--gold);animation:f 2s infinite alternate}
+@keyframes f{to{transform:scale(.9,1.1) rotate(4deg)}}
+.c.out button::after{content:"💨";background:none;box-shadow:none;animation:none}
+.l{height:56px;background:var(--pink);border-radius:18px 18px 0 0;border-bottom:12px solid var(--cream)}
+.b{height:70px;width:280px;margin-left:-15px;background:#8a4b2a;border-top:14px solid var(--cream);border-radius:10px}
+#blow{touch-action:none;position:relative;overflow:hidden}
+#msg{margin-top:20px;min-height:80px}
+#card{width:100%;max-height:100%;overflow-y:auto}
+#big svg{width:150px;height:178px;display:block;margin:-12px auto 10px}
+#inside{display:block;margin:auto;font-size:3.2rem;background:none;color:inherit;position:relative;z-index:1;min-width:72px}
+#balloons{display:flex;justify-content:space-between;margin-top:14px}
+#balloons button{font-size:2.6rem;background:none;color:inherit;min-width:56px;height:68px;touch-action:manipulation}
+#slice{min-height:28px;font-size:1.4rem;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#55288c,#2b1350 55%,#1b0a36) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#ffe9a8 1px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:127px 149px,83px 97px;background-position:20px 30px,60px 10px}
+section{position:relative}
+section.on{animation:in .6s ease-out}
+@keyframes in{from{opacity:0}}
+h1{color:#ffdf85;text-shadow:0 3px 0 #6b3a14;text-wrap:balance}
+.go{background:linear-gradient(#ffe491,#f5b52c);border:2px solid #fff0bd;box-shadow:0 5px 0 #a8720f,0 10px 22px #0005}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #a8720f}
+.cat{display:block;width:170px;height:170px;margin:14px auto;border-radius:90px 90px 26px 26px;border:4px double #ffc93c;background:radial-gradient(#8550c4,#432072)}
+#crown+.cat{margin-top:0}
+.shelf{margin-top:12px;padding:12px 6px 6px;gap:18px;align-items:flex-start;border:0;border-bottom:14px solid #a5673f;border-radius:18px 18px 8px 8px;background:linear-gradient(#ffffff06,#ffffff1c);box-shadow:inset 0 -4px 0 #d79a63,0 10px 16px #0006}
+.t{width:128px;line-height:1.2}
+.t svg{width:96px;height:114px;margin-bottom:6px}
+.t:not(.seen) svg{filter:grayscale(.65) brightness(.8)}
+.t.seen svg{filter:drop-shadow(0 0 9px #ffc93c88)}
+.t small{margin-top:3px}
+#pop{background:#12052be6}
+#card{background:linear-gradient(#fffaf0,#ffedc2);border:6px double #c8901c;border-radius:110px 110px 24px 24px;padding-top:40px;box-shadow:0 0 0 4px #2b1350,0 0 40px #ffc93c55;line-height:1.3}
+#card .go{font-size:1rem;padding:10px 28px}
+.cake{filter:drop-shadow(0 14px 10px #0007)}
+.cake::after{content:"";display:block;width:310px;height:14px;margin-left:-30px;border-radius:50%;background:linear-gradient(#ffe491,#a8720f)}
+.l{background:radial-gradient(circle,#fff 3px,transparent 4px) 0 8px/36px 30px,#ff6f9c}
+.b{background:repeating-linear-gradient(90deg,#0000 0 22px,#0002 22px 44px),#8a4b2a}
+#balloons button{filter:drop-shadow(0 6px 4px #0006)}
+</style></head><body>
+<button id="moon" aria-label="Moon"></button>
+<section class="on" id="s1">
+<button class="cat" id="cat" aria-label="Poke the cool cat">😺</button>
+<h1>Aapi Kheer, you're making the rest of us look bad!</h1><p>Someone deserves a celebration!</p><p id="secret" aria-live="polite"></p>
+<button class="go" data-go="s2">See your trophies</button></section>
+<section id="s2"><h1>Your trophy shelf</h1><p>Swipe a trophy to spin it. Tap it, win its game, and it’s yours.</p>
+<div id="shelves"></div><button id="plat" hidden></button><div><button class="go" id="reset">Play the games again</button></div><button class="go" data-go="s3">One last thing</button></section>
+<section id="s3"><h1>Congratulations!</h1><p>Pop the balloons. Blow out the candles, then tap the cake to cut it.</p><div id="balloons"></div>
+<div class="cake"><div class="candles" id="candles"></div><div class="l"></div><div class="b"></div></div>
+<button class="go" id="blow">Hold to blow 🌬️</button>
+<div id="msg" aria-live="polite"></div><p id="slice" aria-live="polite"></p>
+<button class="go" id="again">Light them again</button></section>
+<div id="pop"><div id="card"><div id="big"></div><p id="txt"></p><button class="go" id="close">Close</button></div></div>
+<canvas id="cv"></canvas>
+<script>
+const $=id=>document.getElementById(id),buzz=n=>navigator.vibrate&&navigator.vibrate(n);
+const names=["The Golden Brush","The Masterpiece Award","The Fearless Voice","The Big Brain Trophy","The Royal Seat"];
+let seen=[];try{seen=JSON.parse(localStorage.getItem("aapi-seen"))||[]}catch(e){}
+const A=[{rotate:["-6deg","0deg"]},{scale:[".8","1"]},{translate:["-14px 0","0 0"]},{opacity:[".3","1"]},{translate:["0 -20px","0 0"]}];
+function plat(){$("plat").hidden=new Set(seen).size<5}
+const T=[["Drawing 1","Trophy for drawing, no surprises there 😏"],["Drawing 2","Another drawing trophy? You should teach me 😌"],["Speech","There is nothing to lose but chains. You spoke, you won."],["Quiz","Quiz champion. Officially the brain of the cousins."],["Chair Champion","Lots of chair shuffling 🤔 we need to give it a name 😏"]];
+const cup='<svg viewBox="0 0 84 100" aria-hidden="true"><path d="M20 12H8c0 22 8 30 20 30M64 12h12c0 22-8 30-20 30" fill="none" stroke="#e0a526" stroke-width="7"/><path d="M18 6h48v26c0 18-11 30-24 30S18 50 18 32z" fill="#ffc93c"/><path d="M36 60h12v18H36z" fill="#e0a526"/><path d="M22 76h40v20H22z" fill="#a5673f"/><path d="M28 12v22" stroke="#fff3b0" stroke-width="6" stroke-linecap="round"/><path d="M42 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff3d6"/></svg>';
+const inside=["🖌️","🎨","🎤","🧠","🪑"];
+const G='fill="#e9b949"',base='<path d="M24 76h36l6 22H18z" fill="#7a4628"/><rect x="28" y="82" width="28" height="9" rx="2" '+G+'/><path d="M36 64h12v12H36z" fill="#c8901c"/>';
+const shapes=['<path d="M24 40h36c0 16-8 26-18 26S24 56 24 40z" '+G+'/><path d="M38 40L56 8l7 4-18 30z" fill="#c8901c"/><path d="M55 10q3-10 14-8-1 10-7 13z" fill="#ff8fb1"/><circle cx="42" cy="52" r="5" fill="#8ee6d6"/>',
+'<rect x="14" y="6" width="56" height="58" rx="4" '+G+'/><rect x="22" y="14" width="40" height="42" fill="#fff3d6"/><path d="M22 56l14-22 9 12 7-8 10 18z" fill="#8a6bd1"/><circle cx="52" cy="24" r="5" fill="#ff8fb1"/>',
+'<rect x="28" y="4" width="28" height="40" rx="14" '+G+'/><path d="M30 16h24M30 24h24M30 32h24" stroke="#a87412" stroke-width="2"/><path d="M20 30c0 34 44 34 44 0M42 55v10" fill="none" stroke="#c8901c" stroke-width="5"/><path d="M14 66h12M58 66h12" stroke="#cfd6e6" stroke-width="7" stroke-dasharray="5 2"/>',
+'<path d="M42 24C30 14 14 22 18 36c-8 8 0 24 12 20 4 10 20 10 24 0 12 4 20-12 12-20 4-14-12-22-24-12z" fill="#ff9dbb"/><path d="M42 24v38M28 34q10 0 8 12M56 34q-10 0-8 12" fill="none" stroke="#b84d70" stroke-width="3"/><path d="M42 0l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" '+G+'/>',
+'<path d="M24 62V16l9 8 9-18 9 18 9-8v46z" '+G+'/><rect x="32" y="28" width="20" height="22" rx="6" fill="#c9355f"/><rect x="16" y="48" width="52" height="14" rx="6" fill="#c9355f"/><path d="M14 40h8v26h-8zM62 40h8v26h-8z" fill="#c8901c"/>',
+'<path d="M24 14C2 2 0 34 26 40M60 14c22-12 24 20-2 26" fill="#cfd6e6"/><path d="M22 6h40v30c0 18-10 28-20 28S22 54 22 36z" '+G+'/><path d="M42 16l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff"/>'];
+const tro=i=>'<svg viewBox="0 0 84 100" aria-hidden="true">'+base+shapes[i]+'</svg>';
+function show(t,i,from){$("txt").textContent=(i<5?names[i]+". ":"")+t;$("big").className="";$("big").innerHTML=i<5?'<button id="inside" aria-label="Surprise inside the cup">'+inside[i]+'</button>'+tro(i):'<div class="empty">?</div>';$("pop").classList.add("on");
+const r=from.getBoundingClientRect();$("card").animate([{transform:`translate(${r.x+r.width/2-innerWidth/2}px,${r.y+r.height/2-innerHeight/2}px) scale(.2)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,1.3,.4,1)"});
+const s=$("inside");if(s){let n=0;s.animate([{transform:"translateY(70px) scale(.2)",opacity:0},{transform:"none",opacity:1}],{duration:600,delay:350,fill:"backwards"});s.onclick=()=>{buzz(30);burst(30);if(i==2)s.textContent=++n%2?"⛓️‍💥":"🎤";s.animate({scale:["1","1.2","1"]},900)}}
+if(i<5)$("big").querySelector("svg").animate(A[i],{duration:900,delay:250});
+$("close").focus({preventScroll:true})}
+$("close").onclick=()=>$("pop").classList.remove("on");
+let row;
+[...T,["Next one"]].forEach((d,i)=>{
+if(i%2==0){row=document.createElement("div");row.className="shelf";$("shelves").append(row)}
+const b=document.createElement("button");b.className="t";
+b.innerHTML=(d[1]?tro(i):'<div class="empty">?</div>')+"<span>"+(d[1]?names[i]:"")+"</span><small>"+(d[1]?d[0]:"Reserved for the next one. Please find more shelf space.")+"</small>";row.append(b);if(seen.includes(i))b.classList.add("seen");
+let x0=null,a=0,s=0,moved=false;const art=b.firstChild;
+b.onpointerdown=e=>{x0=e.clientX;s=a;moved=false;b.setPointerCapture(e.pointerId)};
+b.onpointermove=e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>8)moved=true;if(moved){a=s+dx*3;art.style.transform=`rotateY(${a}deg)`}};
+b.onpointerup=b.onpointercancel=()=>x0=null;
+b.onclick=()=>{if(moved){moved=false;return}buzz(30);if(d[1]&&!seen.includes(i)){game(i,()=>{seen.push(i);b.onclick()});return}
+art.animate([{transform:`rotateY(${a}deg) scale(1)`},{transform:`rotateY(${a+360}deg) scale(1.2)`},{transform:`rotateY(${a+360}deg) scale(1)`}],1400);
+if(d[1]){b.classList.add("seen");burst(30);if(!seen.includes(i))seen.push(i);try{localStorage.setItem("aapi-seen",JSON.stringify(seen))}catch(e){}plat()}
+show(d[1]||"Reserved for the next one. Please find more shelf space.",i,b)}});
+$("plat").innerHTML=tro(5)+"The Five-Time Champion";plat();
+$("plat").onclick=()=>{$("big").className="p";$("big").innerHTML=tro(5);$("txt").textContent="The Five-Time Champion. All five, unlocked!";$("pop").classList.add("on");$("card").animate({scale:[".2","1.1","1"],rotate:["-10deg","3deg","0deg"]},700);burst(150);buzz([40,60,80])};
+$("moon").onclick=()=>{const s=document.createElement("span");s.textContent="🌠";s.style.cssText="position:fixed;right:0;top:40px;font-size:2.5rem;pointer-events:none;z-index:5";document.body.append(s);s.animate({translate:["0 0","-110vw 45vh"],opacity:[1,1,0]},1300).onfinish=()=>s.remove();buzz(20)};
+document.querySelectorAll("h1").forEach(h=>h.onclick=e=>{burst(90,e.clientX,e.clientY,"#ffc93c");buzz(30)});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==b.dataset.go));scrollTo(0,0);burst(60)});
+const faces=["😺","😸","😹","😻","😎"];let f=0;
+$("cat").onclick=()=>{$("cat").textContent=faces[++f%5];if(f==5){$("secret").textContent="Secret: the cat wants a trophy too 😼";burst(100)}buzz(20);burst(15)};
+const cv=$("cv"),g=cv.getContext("2d");let P=[],run=false;
+function burst(n,x=innerWidth/2,y=innerHeight/3,col){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+cv.width=innerWidth;cv.height=innerHeight;
+n=Math.ceil(n/4);while(n--)P.push({x,y,u:(Math.random()-.5)*12,v:-Math.random()*10,c:col||["#ffc93c","#ff6f9c","#6fe3d0","#fff3d6"][n%4]});
+if(!run){run=true;tick()}}
+function tick(){g.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height);
+P.forEach(p=>{p.x+=p.u;p.y+=p.v;p.v+=.25;p.u*=.98;g.fillStyle=p.c;g.fillRect(p.x,p.y,8,12)});
+run=P.length>0;if(run)requestAnimationFrame(tick)}
+let done=false,timer;
+function out(c){if(c.classList.contains("out"))return;c.classList.add("out");buzz(20);
+if(!done&&!document.querySelector(".c:not(.out)")){done=true;burst(200);
+$("msg").innerHTML="<h1>So happy for you, Aapi</h1>"}}
+for(let i=0;i<5;i++){const c=document.createElement("div");c.className="c";c.innerHTML='<button aria-label="Blow out candle"></button>';c.firstChild.onclick=()=>out(c);$("candles").append(c)}
+const bl=$("blow"),stop=()=>clearInterval(timer);
+function start(){stop();timer=setInterval(()=>{const c=document.querySelector(".c:not(.out)");c?out(c):stop()},350)}
+bl.onpointerdown=start;bl.onpointerup=bl.onpointercancel=bl.onpointerleave=stop;
+bl.onkeydown=e=>{if((e.key==" "||e.key=="Enter")&&!e.repeat)start()};bl.onkeyup=stop;bl.onblur=stop;bl.oncontextmenu=e=>e.preventDefault();
+const words=["Yay!","Wow!","Superstar!","Happy!","Shabash!"];
+function balloons(){$("balloons").innerHTML="";words.forEach((w,i)=>{const b=document.createElement("button");b.textContent="🎈";b.style.filter=`hue-rotate(${i*65}deg)`;b.setAttribute("aria-label","Pop balloon");b.onclick=()=>{b.textContent=w;b.style.cssText="font-size:1rem";b.disabled=true;buzz(40);burst(25)};$("balloons").append(b)})}
+balloons();
+let bites=0;const cake=document.querySelector(".cake");
+cake.addEventListener("click",e=>{if(!done||e.target.closest("button"))return;bites=bites%5+1;$("slice").textContent="🍰".repeat(bites)+(bites==5?" All served!":" Slice for you");cake.animate({rotate:["0deg","-4deg","4deg","0deg"]},350);$("slice").animate({translate:["0 -90px","0 0"],scale:["2","1"]},500);buzz(30);burst(12)});
+addEventListener("pointerdown",e=>{if(e.target.closest("button")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const s=document.createElement("span");s.textContent="✨";s.style.cssText=`position:fixed;left:${e.clientX-10}px;top:${e.clientY-14}px;pointer-events:none;z-index:5`;document.body.append(s);s.animate([{opacity:1},{opacity:0,transform:"translateY(-40px) scale(1.8)"}],700).onfinish=()=>s.remove()});
+$("again").onclick=()=>{balloons();bites=0;$("slice").textContent="";done=false;$("msg").innerHTML="";document.querySelectorAll(".c").forEach(c=>c.classList.remove("out"))};
+let tm;const stopGame=()=>clearTimeout(tm);$("close").addEventListener("click",stopGame);
+function open(q){stopGame();$("big").className="";$("big").innerHTML="";$("txt").textContent=q;$("pop").classList.add("on")}
+function btn(label,fn){const b=document.createElement("button");b.innerHTML=label;b.style.cssText="display:block;width:100%;margin-top:10px;padding:10px;border-radius:14px;background:#ffc93c;color:#2b1350;font-size:1rem";b.onclick=()=>fn(b);$("big").append(b);return b}
+const Q=[["How many competitions did you win?",["Three","Five","Zero, I just like collecting cups"],1],["What was your speech topic?",["There is nothing to lose but chains","There is nothing to lose but chairs","Why cats should rule the world"],0],["Where will the new trophy go?",["On the full shelf","Back in the box","On the couch with the other four"],2]];
+function quiz(n){if(n==3){open("3 out of 3! 🧠");burst(150);return}const [q,o,c]=Q[n];open(q);o.forEach((t,i)=>btn(t,b=>{if(i==c){buzz(30);burst(25);quiz(n+1)}else{buzz([30,30,30]);b.animate({translate:["0","-10px","10px","-6px","0"]},350)}}))}
+$("reset").onclick=()=>{seen.length=0;try{localStorage.removeItem("aapi-seen")}catch(e){}document.querySelectorAll(".t.seen").forEach(b=>b.classList.remove("seen"));plat()};
+const shuffle=a=>a.sort(()=>Math.random()-.5);
+function grid(n){const g=document.createElement("div");g.style.cssText=`display:grid;grid-template-columns:repeat(${n},1fr);gap:8px;margin-top:10px`;$("big").append(g);return g}
+function cell(g,label,fn){const b=document.createElement("button");b.textContent=label;b.style.cssText="min-height:52px;border-radius:12px;background:#e8d8ff;color:#2b1350;font-size:1.1rem;touch-action:manipulation";b.onclick=()=>fn(b);g.append(b);return b}
+function game(i,win){if(i==3)return quiz(0,win);if(i==4)return chairs(1,win);let n=0;
+if(i==0){open("Paint by numbers: tap 1 to 8 in order.");const g=grid(4);shuffle([...Array(8).keys()]).forEach(k=>cell(g,k+1,b=>{if(k!=n)return;b.style.background="#ffc93c";b.textContent="🖌️";if(++n==8)win()}))}
+if(i==1){open("Find all four matching pairs.");const g=grid(4);let a=null,wait=false;shuffle([..."🎨🌸🌙🐱🎨🌸🌙🐱"]).forEach(e=>cell(g,"?",b=>{if(wait||b.textContent!="?")return;b.textContent=e;if(!a){a=b;return}if(a.textContent==e){a=null;if(++n==4)win()}else{wait=true;setTimeout(()=>{a.textContent=b.textContent="?";a=null;wait=false},1100)}}))}
+if(i==2){const s="There is nothing to lose but chains".split(" ");open("Build the speech topic, word by word.");const out=document.createElement("p");$("big").append(out);const g=grid(2);shuffle(s.map((w,k)=>k)).forEach(k=>cell(g,s[k],b=>{if(k!=n){$("txt").textContent="Not that word yet. Try another.";return}b.disabled=true;b.style.opacity=.3;out.textContent+=s[k]+" ";if(++n==s.length)win()}))}}
+function chairs(r){open("Round "+r+" of 5. Watch the glow, then tap the chair where it stops.");const row=document.createElement("div");row.style.display="flex";$("big").append(row);let live=false,lit=0,hop=8;
+const C=[0,1,2,3,4].map(i=>{const b=document.createElement("button");b.textContent="🪑";b.setAttribute("aria-label","Chair "+(i+1));b.style.cssText="flex:1;min-width:0;height:64px;font-size:2rem;background:none;border-radius:12px;touch-action:manipulation";b.onclick=()=>{if(!live)return;if(i!=lit)return lose();live=false;stopGame();buzz(30);if(r<5)return chairs(r+1);open("👑 Chair Champion again!");burst(200)};row.append(b);return b});
+function lose(){live=false;stopGame();open("The chair got away!");btn("Try again",()=>chairs(1))}
+function step(){lit=(lit+1+Math.floor(Math.random()*4))%5;C.forEach((b,i)=>{b.style.background=i==lit?"#ff6f9c":"none";b.setAttribute("aria-pressed",i==lit)});if(--hop){tm=setTimeout(step,420-r*40)}else{live=true;$("txt").textContent="Tap it now!";tm=setTimeout(lose,1800-r*200)}}
+tm=setTimeout(step,900)}
+function quiz(n,win){if(n==3)return win();const [q,o,c]=Q[n];open(q);shuffle(o.map((t,k)=>k)).forEach(k=>btn(o[k],()=>{if(k==c)quiz(n+1,win);else $("txt").textContent="Not quite. "+q}))}
+function chairs(r,win){open("Round "+r+" of 3. Watch the chairs glow, then tap them in the same order.");const g=grid(3);let live=false,p=0,k=0;const seq=[];while(seq.length<r+1){const x=Math.floor(Math.random()*6);if(x!=seq[seq.length-1])seq.push(x)}
+const C=[0,1,2,3,4,5].map(i=>cell(g,"🪑",b=>{if(!live)return;if(i!=seq[p]){live=false;$("txt").textContent="Wrong chair.";btn("Try this round again",()=>chairs(r,win));return}b.style.background="#b99aff";setTimeout(()=>b.style.background="#e8d8ff",300);if(++p==seq.length){live=false;if(r<3)tm=setTimeout(()=>chairs(r+1,win),600);else win()}}));
+function glow(){C.forEach(b=>b.style.background="#e8d8ff");if(k==seq.length){live=true;$("txt").textContent="Your turn!";return}tm=setTimeout(()=>{C[seq[k++]].style.background="#b99aff";tm=setTimeout(glow,600)},300)}tm=setTimeout(glow,900)}
+$("plat").addEventListener("click",()=>{const w=document.createElement("div");w.style.cssText="font-size:4rem;line-height:1;margin-top:8px";w.innerHTML='<div>👑</div><div>😺</div>';$("big").append(w);w.firstChild.animate({translate:["0 -200px","0 14px","0 -8px","0 0"],rotate:["-30deg","10deg","0deg","0deg"]},{duration:1200,delay:500,fill:"backwards"});if(!$("crown")){const k=document.createElement("div");k.id="crown";k.textContent="👑";k.style.cssText="font-size:3rem;line-height:1;margin-bottom:-18px";$("cat").before(k)}});
+</script></body></html>
